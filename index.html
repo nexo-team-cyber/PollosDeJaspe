@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pollos de Jaspe – Carne Fresca y Natural | Desde la Granja con Amor</title>
+  <meta name="description" content="Pollos parrilleros caseros criados con dedicación. Entregas a domicilio en Piñalito, Andresito y Wanda. Carne fresca y natural desde Misiones.">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--terracota:#C1440E;--terracota-dark:#8B3009;--terracota-light:#E07A4B;--cream:#FDF5ED;--sand:#D4A574;--brown:#3E2316;--brown-light:#5C3A2A;--white:#FFFFFF;--off-white:#FAF6F1;--gray:#8A7B6F}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--terracota) var(--cream)}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--brown);overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+.nav.scrolled{background:rgba(253,245,237,.85);backdrop-filter:blur(20px);box-shadow:0 2px 30px rgba(0,0,0,.08)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--brown)}
+.nav-logo img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.nav-logo span{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--brown);font-size:.9rem;font-weight:500;position:relative;transition:color .3s}
+.nav-links a:hover{color:var(--terracota)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--terracota);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--terracota);color:#fff;padding:10px 24px;border-radius:50px;text-decoration:none;font-weight:600;font-size:.85rem;transition:all .3s;border:2px solid var(--terracota)}
+.nav-cta:hover{background:transparent;color:var(--terracota)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 20px 60px;background:linear-gradient(135deg,var(--cream) 0%,#f5e6d3 50%,var(--cream) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(193,68,14,.08) 0%,transparent 70%);border-radius:50%}
+.hero-content{max-width:1100px;width:100%;display:flex;flex-direction:column;align-items:center;gap:40px}
+.ig-card{background:var(--white);border-radius:24px;padding:40px;box-shadow:0 20px 60px rgba(62,35,22,.1);max-width:520px;width:100%;position:relative;overflow:hidden}
+.ig-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--terracota),var(--sand),var(--terracota-light))}
+.ig-card-header{display:flex;align-items:center;gap:24px;margin-bottom:20px}
+.ig-avatar{position:relative;width:88px;height:88px;flex-shrink:0}
+.ig-avatar img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--white);position:relative;z-index:1}
+.ig-avatar::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--terracota),var(--sand),var(--terracota-light),var(--terracota));animation:ring-rotate 3s linear infinite}
+@keyframes ring-rotate{to{transform:rotate(360deg)}}
+.ig-stats{display:flex;gap:20px}
+.ig-stat{text-align:center}
+.ig-stat strong{display:block;font-size:1.1rem;color:var(--brown)}
+.ig-stat span{font-size:.75rem;color:var(--gray)}
+.ig-name-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ig-name-row h3{font-size:1rem;font-weight:700}
+.ig-verified{width:18px;height:18px;background:linear-gradient(135deg,#4A90D9,#1DA1F2);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ig-verified svg{width:10px;height:10px;fill:#fff}
+.ig-handle{color:var(--terracota);font-size:.85rem;text-decoration:none;font-weight:500;display:block;margin-bottom:8px}
+.ig-handle:hover{text-decoration:underline}
+.ig-bio{font-size:.85rem;color:var(--brown-light);line-height:1.5;margin-bottom:16px}
+.ig-actions{display:flex;gap:10px;margin-bottom:20px}
+.ig-btn{flex:1;padding:9px;border-radius:10px;border:none;font-weight:600;font-size:.8rem;cursor:pointer;transition:all .3s}
+.ig-btn-primary{background:var(--terracota);color:#fff}
+.ig-btn-primary:hover{background:var(--terracota-dark)}
+.ig-btn-secondary{background:var(--off-white);color:var(--brown);border:1px solid #e0d5c9}
+.ig-btn-secondary:hover{background:#efe5d8}
+.ig-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:12px;overflow:hidden}
+.ig-mini-grid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .3s}
+.ig-mini-grid img:hover{transform:scale(1.05)}
+.hero-text{text-align:center;max-width:700px}
+.hero-text h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--brown);line-height:1.2;margin-bottom:16px}
+.hero-text h1 span{color:var(--terracota)}
+.hero-text p{font-size:1.1rem;color:var(--gray);line-height:1.7}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);padding:10px 20px;border-radius:50px;font-size:.85rem;color:var(--terracota);font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.06);margin-top:20px}
+section{padding:100px 20px}
+.section-header{text-align:center;max-width:600px;margin:0 auto 60px}
+.section-header h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--brown);margin-bottom:12px}
+.section-header p{color:var(--gray);line-height:1.6}
+.section-header .line{width:60px;height:3px;background:var(--terracota);margin:16px auto 0;border-radius:2px}
+.about{background:var(--white)}
+.about-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.1);position:relative}
+.about-img img{width:100%;height:400px;object-fit:cover;display:block}
+.about-img::after{content:'Desde la granja con amor';position:absolute;bottom:16px;left:16px;background:var(--terracota);color:#fff;padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600}
+.about-text h2{font-size:1.8rem;color:var(--brown);margin-bottom:16px}
+.about-text p{color:var(--gray);line-height:1.8;margin-bottom:16px}
+.about-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{background:var(--off-white);border:1px solid #e8ddd1;padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:500;color:var(--brown-light)}
+.products{background:var(--off-white)}
+.products-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.product-card{background:var(--white);border-radius:20px;padding:40px 30px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.05);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--terracota),var(--sand))}
+.product-icon{font-size:3rem;margin-bottom:16px}
+.product-card h3{font-size:1.2rem;color:var(--brown);margin-bottom:10px}
+.product-card p{color:var(--gray);font-size:.9rem;line-height:1.6}
+.gallery{background:var(--white)}
+.gallery-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery-item{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:1}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(62,35,22,.4),transparent);opacity:0;transition:opacity .3s}
+.gallery-item:hover::after{opacity:1}
+.delivery{background:linear-gradient(135deg,var(--brown) 0%,var(--brown-light) 100%);color:#fff}
+.delivery .section-header h2{color:#fff}
+.delivery .section-header p{color:rgba(255,255,255,.7)}
+.delivery .section-header .line{background:var(--terracota-light)}
+.delivery-zones{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.zone{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:30px 20px;text-align:center;transition:transform .3s,background .3s}
+.zone:hover{transform:translateY(-6px);background:rgba(255,255,255,.14)}
+.zone-icon{font-size:2.5rem;margin-bottom:12px}
+.zone h3{font-size:1.1rem;margin-bottom:6px}
+.zone p{font-size:.8rem;color:rgba(255,255,255,.6)}
+.metrics{background:var(--terracota);padding:60px 20px}
+.metrics-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.metric{text-align:center;color:#fff}
+.metric .number{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;display:block}
+.metric span{font-size:.85rem;opacity:.8}
+.contact{background:var(--off-white)}
+.contact-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;align-items:flex-start;gap:16px;background:var(--white);padding:24px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.04);transition:transform .3s}
+.contact-item:hover{transform:translateY(-4px)}
+.contact-item .icon{width:48px;height:48px;background:linear-gradient(135deg,var(--terracota),var(--terracota-light));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem}
+.contact-item h4{font-size:.95rem;color:var(--brown);margin-bottom:4px}
+.contact-item p{font-size:.85rem;color:var(--gray)}
+.contact-item a{color:var(--terracota);text-decoration:none;font-weight:600}
+.contact-item a:hover{text-decoration:underline}
+.contact-cta{background:var(--white);padding:40px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.06);text-align:center}
+.contact-cta h3{font-size:1.4rem;color:var(--brown);margin-bottom:12px}
+.contact-cta p{color:var(--gray);margin-bottom:24px;font-size:.9rem;line-height:1.6}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--terracota);color:#fff;padding:16px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1rem;transition:all .3s;border:2px solid var(--terracota)}
+.cta-btn:hover{background:transparent;color:var(--terracota)}
+.cta-whatsapp{background:#25D366;border-color:#25D366;margin-top:12px}
+.cta-whatsapp:hover{background:transparent;color:#25D366}
+footer{background:var(--brown);color:#fff;padding:40px 20px;text-align:center}
+footer .footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:8px}
+footer p{font-size:.8rem;opacity:.6}
+footer .social-links{display:flex;justify-content:center;gap:16px;margin:16px 0}
+footer .social-links a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;transition:all .3s;font-size:1.1rem}
+footer .social-links a:hover{background:var(--terracota);border-color:var(--terracota)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.stagger>*{opacity:0;transform:translateY(20px)}
+.stagger.visible>*{opacity:1;transform:translateY(0)}
+.stagger.visible>*:nth-child(1){transition-delay:.1s}
+.stagger.visible>*:nth-child(2){transition-delay:.2s}
+.stagger.visible>*:nth-child(3){transition-delay:.3s}
+.stagger.visible>*:nth-child(4){transition-delay:.4s}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .delivery-zones{grid-template-columns:1fr}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .ig-card{padding:24px}
+  .ig-card-header{flex-direction:column;text-align:center}
+  .ig-stats{justify-content:center}
+  section{padding:60px 16px}
+}
+  </style>
+  <link rel="icon" type="image/png" href="perfil-logo.png">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="perfil-logo.png" alt="Pollos de Jaspe">
+    <span>Pollos de Jaspe</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#entregas">Entregas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://www.instagram.com/pollosdejaspe/" target="_blank" class="nav-cta">📲 Pedí el tuyo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="ig-card reveal">
+      <div class="ig-card-header">
+        <div class="ig-avatar">
+          <img src="perfil-logo.png" alt="Pollos de Jaspe">
+        </div>
+        <div>
+          <div class="ig-name-row">
+            <h3>Yony Klusener</h3>
+            <div class="ig-verified"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+          </div>
+          <a href="https://www.instagram.com/pollosdejaspe/" target="_blank" class="ig-handle">@pollosdejaspe</a>
+          <div class="ig-stats">
+            <div class="ig-stat"><strong>6</strong><span>publicaciones</span></div>
+            <div class="ig-stat"><strong>292</strong><span>seguidores</span></div>
+            <div class="ig-stat"><strong>428</strong><span>seguidos</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="ig-bio">Pollos de Jaspe 🐔<br>Carne fresca y natural 🌱<br>Entregas en Comandante Andresito 🚚<br>📲 3757-616019</p>
+      <div class="ig-actions">
+        <button class="ig-btn ig-btn-primary" onclick="window.open('https://www.instagram.com/pollosdejaspe/','_blank')">Seguir</button>
+        <button class="ig-btn ig-btn-secondary" onclick="window.open('https://wa.me/5493757616019','_blank')">Enviar mensaje</button>
+      </div>
+      <div class="ig-mini-grid">
+        <img src="imagenPollo1.png" alt="Pollos de granja">
+        <img src="imagenPollo2.png" alt="Crianza natural">
+        <img src="imagenPollo3.png" alt="Pollos frescos">
+      </div>
+    </div>
+    <div class="hero-text reveal">
+      <h1>El auténtico <span>Sabor del Campo</span> en tu mesa</h1>
+      <p>Pollos parrilleros caseros, criados con dedicación en nuestra granja en Paraje Piñalito Norte, Misiones. Frescos, naturales y con entrega directa hasta tu hogar.</p>
+      <div class="hero-badge">🐔 292 personas ya confían en nosotros</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <img src="imagenPollo1.png" alt="Nuestros pollos">
+    </div>
+    <div class="about-text reveal">
+      <h2>Sobre Pollos de Jaspe</h2>
+      <p>Me llamo Yonatan Luis Klusener y con este emprendimiento llevamos a tu mesa carne fresca y natural, criada con dedicación en nuestra propia granja.</p>
+      <p>Nuestro objetivo es que cada cliente disfrute el verdadero sabor del campo, con calidad, confianza y entrega directa hasta tu hogar.</p>
+      <p>Desde Paraje Piñalito Norte – San Antonio, Misiones, nace Pollos de Jaspe: criados para llevarte frescura y calidad directamente a tu mesa.</p>
+      <div class="about-pills">
+        <span class="pill">🐔 Pollo fresco</span>
+        <span class="pill">🌱 100% natural</span>
+        <span class="pill">🚚 Entrega a domicilio</span>
+        <span class="pill">👨‍🌾 Crianza propia</span>
+        <span class="pill">📍 Misiones</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="productos">
+  <div class="section-header reveal">
+    <h2>Lo que ofrecemos</h2>
+    <p>Pollo fresco, tierno y natural, criado con dedicación en nuestra granja</p>
+    <div class="line"></div>
+  </div>
+  <div class="products-grid stagger">
+    <div class="product-card">
+      <div class="product-icon">🍗</div>
+      <h3>Pollo Parrillero Casero</h3>
+      <p>El auténtico pollo de campo, ideal para la parrilla del fin de semana. Tierno, jugoso y con el sabor que te recuerda a la comida de la abuela.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🐔</div>
+      <h3>Pollo Fresco Entero</h3>
+      <p>Pollo entero listo para que te luzcas en la cocina. Perfecto para horno, guisos o la receta que más te guste. Dale a tu familia lo mejor.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🚚</div>
+      <h3>Entrega a Domicilio</h3>
+      <p>Llevamos la frescura del campo directo a tu puerta. Entregas en Piñalito, Comandante Andresito y Wanda. Reservá el tuyo con anticipación.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="section-header reveal">
+    <h2>Nuestra Granja</h2>
+    <p>Criados con amor y dedicación en el corazón de Misiones</p>
+    <div class="line"></div>
+  </div>
+  <div class="gallery-grid stagger">
+    <div class="gallery-item"><img src="imagenPollo1.png" alt="Pollos en la granja"></div>
+    <div class="gallery-item"><img src="imagenPollo2.png" alt="Crianza natural"></div>
+    <div class="gallery-item"><img src="imagenPollo3.png" alt="Nuestros pollos"></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="entregas">
+  <div class="section-header reveal">
+    <h2>Zonas de Entrega</h2>
+    <p>Llevamos el sabor del campo a tu localidad</p>
+    <div class="line"></div>
+  </div>
+  <div class="delivery-zones stagger">
+    <div class="zone">
+      <div class="zone-icon">📍</div>
+      <h3>Piñalito</h3>
+      <p>Nuestra casa — entrega directa</p>
+    </div>
+    <div class="zone">
+      <div class="zone-icon">🚚</div>
+      <h3>Cmd. Andresito</h3>
+      <p>Entregas coordinadas</p>
+    </div>
+    <div class="zone">
+      <div class="zone-icon">🏘️</div>
+      <h3>Wanda</h3>
+      <p>Entregas semanales</p>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics">
+  <div class="metrics-grid stagger">
+    <div class="metric"><span class="number" data-target="292">0</span><span>Seguidores en IG</span></div>
+    <div class="metric"><span class="number" data-target="3">0</span><span>Zonas de entrega</span></div>
+    <div class="metric"><span class="number" data-target="100">0</span><span>% Natural</span></div>
+    <div class="metric"><span class="number" data-target="6">0</span><span>Publicaciones</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="section-header reveal">
+    <h2>Hacé tu pedido</h2>
+    <p>Reservá tu pollo fresco y te lo llevamos a tu casa</p>
+    <div class="line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="icon">📱</div>
+        <div>
+          <h4>WhatsApp / Celular</h4>
+          <p><a href="https://wa.me/5493757616019">3757-616019</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📸</div>
+        <div>
+          <h4>Instagram (DM)</h4>
+          <p><a href="https://www.instagram.com/pollosdejaspe/" target="_blank">@pollosdejaspe</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📍</div>
+        <div>
+          <h4>Ubicación</h4>
+          <p>Paraje Piñalito Norte<br>San Antonio, Misiones</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta reveal">
+      <h3>¿Planeando la comida del fin de semana?</h3>
+      <p>No esperes a último momento. Reservá tu pollo fresco ahora y asegurá la calidad en cada bocado. ¡Escribinos!</p>
+      <a href="https://wa.me/5493757616019?text=Hola!%20Quiero%20reservar%20un%20pollo%20fresco" class="cta-btn cta-whatsapp">📲 Pedir por WhatsApp</a>
+      <br>
+      <a href="https://www.instagram.com/pollosdejaspe/" target="_blank" class="cta-btn" style="margin-top:12px">📸 Escribir por Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Pollos de Jaspe</div>
+  <p style="opacity:.8;margin-bottom:4px">Desde la granja con amor 🐔</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/pollosdejaspe/" target="_blank" title="Instagram">📸</a>
+    <a href="https://wa.me/5493757616019" target="_blank" title="WhatsApp">📱</a>
+  </div>
+  <p>&copy; 2025 Pollos de Jaspe – Yonatan Luis Klusener. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+// Navbar scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      const nums = entry.target.querySelectorAll('.number[data-target]');
+      nums.forEach(n => {
+        const target = +n.dataset.target;
+        const duration = 1500;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if(current >= target) { n.textContent = target; clearInterval(timer); }
+          else n.textContent = Math.floor(current);
+        }, 16);
+      });
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.metrics-grid').forEach(el => counterObserver.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
